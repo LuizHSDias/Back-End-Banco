@@ -1,0 +1,22 @@
+package com.cefet.banco.dto;
+
+public class LoginDTO {
+    private String cpf;
+	private String senha;
+	
+	public LoginDTO() {
+		
+	}
+
+	public LoginDTO(String cpf, String senha) {
+		this.cpf = cpf;
+		this.senha = senha;
+	}
+
+	public String getCpf() {
+		return cpf;
+	}
+	public String getSenha() {
+		return senha;
+	}
+}
