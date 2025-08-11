@@ -14,7 +14,7 @@ import jakarta.servlet.http.HttpServletRequest;
 public class ManipuladorDeExcecoes {
 
     @ExceptionHandler(EntityNotFoundException.class)
-    public ResponseEntity<ErroResposta> entityNotFound(EntityNotFoundException e, HttpServletRequest request){
+    public ResponseEntity<ErroResposta> entityNotFound(EntityNotFoundException e, HttpServletRequest request) {
         HttpStatus status = HttpStatus.NOT_FOUND;
         ErroResposta erro = new ErroResposta();
         erro.setTimestamp(Instant.now());
@@ -26,15 +26,26 @@ public class ManipuladorDeExcecoes {
     }
 
     @ExceptionHandler(IllegalArgumentException.class)
-    public ResponseEntity<ErroResposta> illegalArgument(IllegalArgumentException e, HttpServletRequest request){
+    public ResponseEntity<ErroResposta> illegalArgument(IllegalArgumentException e, HttpServletRequest request) {
         HttpStatus status = HttpStatus.BAD_REQUEST;
         ErroResposta erro = new ErroResposta();
         erro.setTimestamp(Instant.now());
         erro.setStatus(status.value());
         erro.setError("Requisição inválida");
-        erro.setMessage("Argumentos inválidos");
+        erro.setMessage(e.getMessage());
         erro.setPath(request.getRequestURI());
         return ResponseEntity.status(status).body(erro);
     }
-    
+
+    @ExceptionHandler(OperacaoNaoPermitidaException.class)
+    public ResponseEntity<ErroResposta> operacaoNaoPermitida(OperacaoNaoPermitidaException e, HttpServletRequest request) {
+        HttpStatus status = HttpStatus.FORBIDDEN;
+        ErroResposta erro = new ErroResposta();
+        erro.setTimestamp(Instant.now());
+        erro.setStatus(status.value());
+        erro.setError("Operação não permitida");
+        erro.setMessage(e.getMessage());
+        erro.setPath(request.getRequestURI());
+        return ResponseEntity.status(status).body(erro);
+    }
 }

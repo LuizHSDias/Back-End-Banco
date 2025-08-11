@@ -1,5 +1,7 @@
 package com.cefet.banco.entities;
 
+import java.math.BigDecimal;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -8,6 +10,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.Pattern;
 
 @Entity
 @Table(name = "tb_conta")
@@ -17,14 +20,15 @@ public class Conta {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Pattern(regexp = "^[A-Z]{2}-\\d{6}$", message = "Formato inválido. Use AA-999999.")
     @Column(nullable = false, unique = true)
     private String numero;
 
-    @Column(nullable = false)
-    private Double saldo;
+    @Column(nullable = false, precision = 10, scale = 2)
+    private BigDecimal saldo;
 
-    @Column(name = "limite_credito", nullable = false)
-    private Double limiteCredito;
+    @Column(name = "limite_credito", nullable = false, precision = 10, scale = 2)
+    private BigDecimal limiteCredito;
 
     @Column(name = "chave_pix", unique = true)
     private String chavePix;
@@ -34,13 +38,15 @@ public class Conta {
     private Cliente cliente;
 
     public Conta() {
+        this.saldo = BigDecimal.ZERO;
+        this.limiteCredito = BigDecimal.ZERO;
     }
 
-    public Conta(Long id, String numero, Double saldo, Double limiteCredito, String chavePix, Cliente cliente) {
+    public Conta(Long id, String numero, BigDecimal saldo, BigDecimal limiteCredito, String chavePix, Cliente cliente) {
         this.id = id;
         this.numero = numero;
-        this.saldo = saldo;
-        this.limiteCredito = limiteCredito;
+        this.saldo = saldo != null ? saldo : BigDecimal.ZERO;
+        this.limiteCredito = limiteCredito != null ? limiteCredito : BigDecimal.ZERO;
         this.chavePix = chavePix;
         this.cliente = cliente;
     }
@@ -61,19 +67,19 @@ public class Conta {
         this.numero = numero;
     }
 
-    public Double getSaldo() {
+    public BigDecimal getSaldo() {
         return saldo;
     }
 
-    public void setSaldo(Double saldo) {
+    public void setSaldo(BigDecimal saldo) {
         this.saldo = saldo;
     }
 
-    public Double getLimiteCredito() {
+    public BigDecimal getLimiteCredito() {
         return limiteCredito;
     }
 
-    public void setLimiteCredito(Double limiteCredito) {
+    public void setLimiteCredito(BigDecimal limiteCredito) {
         this.limiteCredito = limiteCredito;
     }
 
@@ -93,59 +99,13 @@ public class Conta {
         this.cliente = cliente;
     }
 
-    @Override
-    public int hashCode() {
-        final int prime = 31;
-        int result = 1;
-        result = prime * result + ((id == null) ? 0 : id.hashCode());
-        result = prime * result + ((numero == null) ? 0 : numero.hashCode());
-        result = prime * result + ((saldo == null) ? 0 : saldo.hashCode());
-        result = prime * result + ((limiteCredito == null) ? 0 : limiteCredito.hashCode());
-        result = prime * result + ((chavePix == null) ? 0 : chavePix.hashCode());
-        result = prime * result + ((cliente == null) ? 0 : cliente.hashCode());
-        return result;
-    }
-
-    @Override
-    public boolean equals(Object obj) {
-        if (this == obj)
-            return true;
-        if (obj == null)
+    // --- Método Auxiliar para Verificar Saldo Disponível ---
+    public boolean temSaldoDisponivel(BigDecimal valor) {
+        if (valor == null || valor.compareTo(BigDecimal.ZERO) <= 0) {
             return false;
-        if (getClass() != obj.getClass())
-            return false;
-        Conta other = (Conta) obj;
-        if (id == null) {
-            if (other.id != null)
-                return false;
-        } else if (!id.equals(other.id))
-            return false;
-        if (numero == null) {
-            if (other.numero != null)
-                return false;
-        } else if (!numero.equals(other.numero))
-            return false;
-        if (saldo == null) {
-            if (other.saldo != null)
-                return false;
-        } else if (!saldo.equals(other.saldo))
-            return false;
-        if (limiteCredito == null) {
-            if (other.limiteCredito != null)
-                return false;
-        } else if (!limiteCredito.equals(other.limiteCredito))
-            return false;
-        if (chavePix == null) {
-            if (other.chavePix != null)
-                return false;
-        } else if (!chavePix.equals(other.chavePix))
-            return false;
-        if (cliente == null) {
-            if (other.cliente != null)
-                return false;
-        } else if (!cliente.equals(other.cliente))
-            return false;
-        return true;
+        }
+        BigDecimal saldoDisponivel = this.saldo.add(this.limiteCredito);
+        return valor.compareTo(saldoDisponivel) <= 0;
     }
 
 }

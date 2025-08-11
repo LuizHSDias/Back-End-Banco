@@ -1,17 +1,30 @@
 package com.cefet.banco.dto;
 
+import java.math.BigDecimal;
+
 import com.cefet.banco.entities.Cliente;
 import com.cefet.banco.entities.Conta;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
 
 public class ContaDTO {
     private Long id;
+
+    @Pattern(regexp = "^[A-Z]{2}-\\d{6}$", message = "Formato inválido. Use AA-999999.")
     private String numero;
-    private Double saldo;
-    private Double limiteCredito;
+
+    private BigDecimal saldo;
+
+    private BigDecimal limiteCredito;
+
     private String chavePix;
+
+    @NotNull(message = "Cliente é obrigatório")
     private Cliente cliente;
 
     public ContaDTO() {
+        this.saldo = BigDecimal.ZERO;
+        this.limiteCredito = BigDecimal.ZERO;
     }
 
     public ContaDTO(Conta conta){
@@ -31,11 +44,11 @@ public class ContaDTO {
         return numero;
     }
 
-    public Double getSaldo() {
+    public BigDecimal getSaldo() {
         return saldo;
     }
 
-    public Double getLimiteCredito() {
+    public BigDecimal getLimiteCredito() {
         return limiteCredito;
     }
 

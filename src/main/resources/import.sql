@@ -5,12 +5,12 @@ INSERT INTO tb_cliente (nome, email, cpf, telefone, login, senha, nivel_acesso) 
 INSERT INTO tb_cliente (nome, email, cpf, telefone, login, senha, nivel_acesso) VALUES ('Ana Beatriz', 'ana.beatriz@email.com', '67890134522', '(71) 92345-6789', 'anab', '$2a$10$ZQDZDXqV/LKQTq13NKJ2aeUmrxV787/U1BSEfXS.pGPu0Sd9CgYX6', 'CLIENTE');
 INSERT INTO tb_cliente (nome, email, cpf, telefone, login, senha, nivel_acesso) VALUES ('Rafael Lima', 'rafael.lima@email.com', '78901245633', '(81) 93456-7890', 'rafael', '$2a$10$ZQDZDXqV/LKQTq13NKJ2aeUmrxV787/U1BSEfXS.pGPu0Sd9CgYX6', 'CLIENTE');
 
-INSERT INTO tb_conta(numero, saldo, limite_credito, chave_pix, id_cliente) VALUES ('1001', 1500.00, 500.00, 'mariana.silva@email.com', 1);
-INSERT INTO tb_conta(numero, saldo, limite_credito, chave_pix, id_cliente) VALUES ('1002', 3200.00, 1000.00, 'carlos.alberto@email.com', 2);
-INSERT INTO tb_conta(numero, saldo, limite_credito, chave_pix, id_cliente) VALUES ('1003', 2750.50, 750.00, 'fernanda.rocha@email.com', 3);
-INSERT INTO tb_conta(numero, saldo, limite_credito, chave_pix, id_cliente) VALUES ('1004', 500.00, 300.00, 'joao.pedro@email.com', 4);
-INSERT INTO tb_conta(numero, saldo, limite_credito, chave_pix, id_cliente) VALUES ('1005', 4200.00, 1500.00, 'ana.beatriz@email.com', 5);
-INSERT INTO tb_conta(numero, saldo, limite_credito, chave_pix, id_cliente) VALUES ('1006', 890.75, 400.00, 'rafael.lima@email.com', 6);
+INSERT INTO tb_conta (numero, saldo, limite_credito, chave_pix, id_cliente) VALUES ('MA-1001', 1500.00, 500.00, 'mariana.silva@email.com', 1);
+INSERT INTO tb_conta (numero, saldo, limite_credito, chave_pix, id_cliente) VALUES ('CA-1002', 3200.00, 1000.00, 'carlos.alberto@email.com', 2);
+INSERT INTO tb_conta (numero, saldo, limite_credito, chave_pix, id_cliente) VALUES ('FE-1003', 2750.50, 750.00, 'fernanda.rocha@email.com', 3);
+INSERT INTO tb_conta (numero, saldo, limite_credito, chave_pix, id_cliente) VALUES ('JO-1004', 500.00, 300.00, 'joao.pedro@email.com', 4);
+INSERT INTO tb_conta (numero, saldo, limite_credito, chave_pix, id_cliente) VALUES ('AN-1005', 4200.00, 1500.00, 'ana.beatriz@email.com', 5);
+INSERT INTO tb_conta (numero, saldo, limite_credito, chave_pix, id_cliente) VALUES ('RA-1006', 890.75, 400.00, 'rafael.lima@email.com', 6);
 
 -- Lançamentos para a conta 1001 (Mariana)
 INSERT INTO tb_lancamento (valor, tipo, operacao, id_conta) VALUES (500.00, 'CREDITO', 'DEPOSITO', 1);
